@@ -1,5 +1,6 @@
 import React, { useRef } from "react";
 import { motion, useInView } from "framer-motion";
+import { animate } from "animejs";
 import {
   FaLaptopCode,
   FaServer,
@@ -15,6 +16,7 @@ import {
 import FloatingIcons from "/src/components/FloatingIcons";
 import "/src/styles/About.css";
 import myPic from "/src/assets/pic2.jpg";
+import loopTwoVideo from "/src/assets/loop2.mp4";
 import ScrollIndicator from "/src/components/ScrollIndicator";
 
 
@@ -46,6 +48,69 @@ const Reveal = ({ children, delay = 0, direction = "up" }) => {
     >
       {children}
     </motion.div>
+  );
+};
+
+const AboutScrollMotion = () => {
+  const markerRef = useRef(null);
+
+  React.useEffect(() => {
+    const marker = markerRef.current;
+    if (!marker) return undefined;
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) return undefined;
+
+    let animation;
+    let frameId;
+
+    const getScrollProgress = () => {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      return maxScroll > 0 ? Math.min(window.scrollY / maxScroll, 1) : 0;
+    };
+
+    const updateAnimation = () => {
+      if (animation) animation.seek(getScrollProgress() * animation.duration);
+    };
+
+    const createScrollAnimation = () => {
+      animation?.cancel();
+      animation = animate(marker, {
+        translateY: [0, Math.max(window.innerHeight - 132, 0)],
+        duration: 180,
+        ease: "linear",
+        autoplay: false,
+      });
+      updateAnimation();
+    };
+
+    const handleScroll = () => {
+      if (frameId) return;
+      frameId = window.requestAnimationFrame(() => {
+        frameId = undefined;
+        updateAnimation();
+      });
+    };
+
+    createScrollAnimation();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", createScrollAnimation);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", createScrollAnimation);
+      if (frameId) window.cancelAnimationFrame(frameId);
+      animation?.cancel();
+      marker.style.removeProperty("translate");
+      marker.style.removeProperty("transform");
+    };
+  }, []);
+
+  return (
+    <div className="about-scroll-motion" aria-hidden="true">
+      <span className="about-scroll-motion-line" />
+      <span ref={markerRef} className="about-scroll-motion-marker" />
+    </div>
   );
 };
 
@@ -157,10 +222,6 @@ const About = () => {
   return (
     <motion.section
       className="about-v2"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.8 }}
     >
       <SEO
         title="About Anurag Pradhan | Full-Stack Web Developer"
@@ -170,7 +231,20 @@ const About = () => {
         schema={aboutSchema}
       />
 
+      <div className="about-background-video" aria-hidden="true">
+        <video
+          src={loopTwoVideo}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          tabIndex={-1}
+        />
+      </div>
+
       <FloatingIcons />
+      <AboutScrollMotion />
 
       {/* ════════════════════════════════════════
           SECTION 1 — Bio / Profile

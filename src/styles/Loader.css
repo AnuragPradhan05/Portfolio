@@ -1,0 +1,76 @@
+.cinematic-loader {
+  --loader-beige: #f1eadc;
+  --loader-black: #090909;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  background: var(--loader-beige);
+}
+
+.loader-window {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  transform: translateX(-100vw);
+  transform-origin: center;
+  background: var(--loader-black);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  will-change: transform, opacity;
+}
+
+.loader-window::after {
+  content: "";
+  position: absolute;
+  inset: clamp(14px, 2vw, 28px);
+  border: 1px solid rgba(255, 255, 255, 0.055);
+  pointer-events: none;
+}
+
+.loader-name {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  color: #fff;
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(2.7rem, 7vw, 7.2rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.loader-name-letter {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.loader-caption {
+  position: absolute;
+  left: 5vw;
+  bottom: 4vh;
+  margin: 0;
+  color: rgba(9, 9, 9, 0.48);
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(0.62rem, 1vw, 0.78rem);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0;
+}
+
+@media (max-width: 700px) {
+  .loader-window {
+    width: 100vw;
+    height: 100vh;
+  }
+
+  .loader-name {
+    white-space: normal;
+  }
+}

@@ -1,11 +1,13 @@
-import React from "react";
+import React, { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { FaGithub, FaLinkedin, FaFileAlt } from "react-icons/fa";
-import { Link } from "react-router-dom";   // ✅ Added
+import { Link } from "react-router-dom";
 import FloatingIcons from "/src/components/FloatingIcons";
 import "/src/styles/Home.css";
 import myPic from "/src/assets/pic2.jpg";
 import resume from "/src/assets/Anurag_Pradhan_Resume_pdf.pdf";
+import loopVideo from "/src/assets/loop.mp4";
+import { shatter } from "../utils/shatterEffect";
 
 import SEO from "../components/SEO";
 
@@ -49,13 +51,42 @@ const homeSchema = {
 };
 
 const Home = () => {
+  const portraitRef = useRef(null);
+  const [isShattering, setIsShattering] = useState(false);
+
+  const handlePortraitShatter = (event) => {
+    if (isShattering || !portraitRef.current) return;
+
+    setIsShattering(true);
+
+    shatter(portraitRef.current, {
+      x: event.clientX,
+      y: event.clientY,
+      pieces: 48,
+      duration: 1500,
+      reassemble: true,
+      reassembleDelay: 350,
+      onComplete: () => setIsShattering(false),
+    });
+  };
+
+  const handlePortraitKeyDown = (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+
+    event.preventDefault();
+
+    const rect = portraitRef.current?.getBoundingClientRect();
+    if (!rect) return;
+
+    handlePortraitShatter({
+      clientX: rect.left + rect.width / 2,
+      clientY: rect.top + rect.height / 2,
+    });
+  };
+
   return (
     <motion.section
       className="home"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 1, ease: "easeInOut" }}
     >
       <SEO
         title="Anurag Pradhan | Full-Stack Web & Software Developer"
@@ -68,6 +99,19 @@ const Home = () => {
       {/* 🔥 Floating background icons */}
       <FloatingIcons />
 
+      {/* Background Video */}
+      <div className="background-video" aria-hidden="true">
+        <video
+          src={loopVideo}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          tabIndex={-1}
+        />
+      </div>
+
       <div className="home-container">
         {/* ---------- Left: Animated Image ---------- */}
         <motion.div
@@ -75,21 +119,21 @@ const Home = () => {
           initial={{ opacity: 0, x: -60 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 1, ease: "easeOut" }}
-          whileHover={{ scale: 1.05 }}
+          whileHover={{ scale: 1.025 }}
         >
           <motion.img
+            ref={portraitRef}
             src={myPic}
             alt="Anurag Pradhan - Full-Stack Developer Profile"
             loading="eager"
             fetchpriority="high"
             width="300"
             height="350"
-            whileHover={{
-              scale: 1.08,
-              rotate: 1,
-              boxShadow: "0 0 30px rgba(255,140,0,0.6)",
-            }}
-            transition={{ duration: 0.4 }}
+            onClick={handlePortraitShatter}
+            onKeyDown={handlePortraitKeyDown}
+            role="button"
+            tabIndex={0}
+            aria-label="Break glass portrait effect"
           />
         </motion.div>
 

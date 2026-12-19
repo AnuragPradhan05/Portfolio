@@ -1,9 +1,12 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import Lenis from "lenis";
+import "lenis/dist/lenis.css";
 import { Routes, Route, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import { AnimatePresence } from "framer-motion";
 import Footer from "./components/Footer";
 import Loader from "./components/Loader";
+import PageTransition from "./components/PageTransition";
 
 // Lazy-loaded routes for code splitting & bundle performance
 const Home = lazy(() => import("./pages/Home"));
@@ -14,25 +17,46 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 
 function App() {
   const location = useLocation();
+  const lenisRef = useRef(null);
 
   const [loading, setLoading] = useState(true);
 
+  // Initialize Lenis once for smooth wheel, touch, keyboard, and anchor scrolling
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setLoading(false);
-    }, 2500); // change duration if you want
+    const lenis = new Lenis({
+      autoRaf: true,
+      anchors: true,
+      lerp: 0.09,
+      smoothWheel: true,
+      stopInertiaOnNavigate: true,
+      respectReducedMotion: true,
+      prevent: (node) =>
+        Boolean(node.closest?.("input, textarea, [data-lenis-prevent]")),
+    });
 
-    return () => clearTimeout(timer);
+    lenisRef.current = lenis;
+
+    return () => {
+      lenis.destroy();
+      lenisRef.current = null;
+    };
   }, []);
 
-  // Scroll to top on route change
+  // Reset Lenis and scroll to the top on route change
   useEffect(() => {
-    window.scrollTo(0, 0);
+    const lenis = lenisRef.current;
+
+    if (lenis) {
+      lenis.reset();
+      lenis.scrollTo(0, { immediate: true, force: true });
+    } else {
+      window.scrollTo(0, 0);
+    }
   }, [location.pathname]);
 
   // Show loader first
   if (loading) {
-    return <Loader />;
+    return <Loader onComplete={() => setLoading(false)} />;
   }
 
   // Show main site after loader
@@ -40,14 +64,49 @@ function App() {
     <>
       <Navbar />
 
-      <Suspense fallback={<Loader />}>
+      <Suspense fallback={null}>
         <AnimatePresence mode="wait">
           <Routes location={location} key={location.pathname}>
-            <Route path="/" element={<Home />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/projects" element={<Projects />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="*" element={<NotFound />} />
+            <Route
+              path="/"
+              element={
+                <PageTransition>
+                  <Home />
+                </PageTransition>
+              }
+            />
+            <Route
+              path="/about"
+              element={
+                <PageTransition>
+                  <About />
+                </PageTransition>
+              }
+            />
+            <Route
+              path="/projects"
+              element={
+                <PageTransition>
+                  <Projects />
+                </PageTransition>
+              }
+            />
+            <Route
+              path="/contact"
+              element={
+                <PageTransition>
+                  <Contact />
+                </PageTransition>
+              }
+            />
+            <Route
+              path="*"
+              element={
+                <PageTransition>
+                  <NotFound />
+                </PageTransition>
+              }
+            />
           </Routes>
         </AnimatePresence>
       </Suspense>

@@ -6,10 +6,13 @@ import {
   FaEnvelope,
   FaLinkedin,
   FaGithub,
+  FaMapMarkerAlt,
+  FaPhoneAlt,
 } from "react-icons/fa";
 import ScrollIndicator from "../components/ScrollIndicator";
 
 import FloatingIcons from "/src/components/FloatingIcons";
+import loopFourVideo from "/src/assets/loop4.mp4";
 import "/src/styles/Contact.css";
 
 /* ─── Reusable scroll-reveal wrapper ─── */
@@ -161,10 +164,6 @@ const Contact = () => {
   return (
     <motion.section
       className="contact-page-v2"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.8 }}
     >
       <SEO
         title="Contact Anurag Pradhan | Full-Stack Web Developer"
@@ -172,6 +171,18 @@ const Contact = () => {
         path="/contact"
         schema={contactSchema}
       />
+
+      <div className="contact-background-video" aria-hidden="true">
+        <video
+          src={loopFourVideo}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          tabIndex={-1}
+        />
+      </div>
 
       <FloatingIcons />
 
@@ -197,144 +208,101 @@ const Contact = () => {
 
         </header>
 
-        {/* INFO TITLE */}
-        <div className="contact-info-section">
-
-          <div className="info-title-area">
-
-            <Reveal direction="up" delay={0.3}>
-              <h2 className="info-main-title">
-                GET IN TOUCH
-              </h2>
-            </Reveal>
-
-          </div>
-
-        </div>
-
-        {/* FORM SECTION */}
-        <Reveal direction="up" delay={0.7}>
-
-          <div className="contact-form-block">
-
-            {/* LEFT FORM */}
-            <div className="contact-form-area">
-
-              <form ref={form} onSubmit={sendEmail}>
-
-                <div className="input-group">
-                  <input
-                    type="text"
-                    name="from_name"
-                    placeholder="What's your Name?"
-                    required
-                  />
-                </div>
-
-                <div className="input-group">
-                  <input
-                    type="email"
-                    name="from_email"
-                    placeholder="Your Email"
-                    required
-                  />
-                </div>
-
-                <div className="input-group">
-                  <textarea
-                    rows="4"
-                    name="message"
-                    placeholder="Message"
-                    required
-                  ></textarea>
-                </div>
-
-                <button
-                  type="submit"
-                  className="send-msg-btn"
-                >
-                  Send Message
-                </button>
-
-              </form>
-
-            </div>
-
-            {/* RIGHT TEXT */}
-            <div className="contact-form-text">
-
-              <span className="small-query-label">
-                Have any query?
-              </span>
-
-              <h2 className="form-right-title">
-                LET'S DISCUSS YOUR PROJECT
-              </h2>
-
-              <p className="form-right-desc">
-                Whether you need a complete web application
-                built from scratch, a redesign of an existing
-                platform, or robust backend APIs, I'm here
-                to help turn your concepts into reliable
-                working software. Drop a message!
+        <Reveal direction="up" delay={0.35}>
+          <section className="contact-panel" aria-label="Contact information and message form">
+            <div className="contact-panel-info">
+              <span className="contact-eyebrow">LET'S CONNECT</span>
+              <h2 className="contact-panel-title">Let’s build something meaningful.</h2>
+              <p className="contact-panel-copy">
+                Have a project in mind, need a developer, or just want to say hello?
+                Send me a message and I’ll get back to you.
               </p>
 
+              <div className="contact-methods">
+                <a className="contact-method" href="mailto:pradhananurag2005@gmail.com">
+                  <span className="contact-method-icon"><FaEnvelope /></span>
+                  <span>
+                    <small>Email</small>
+                    <strong>pradhananurag2005@gmail.com</strong>
+                  </span>
+                </a>
+
+                <a className="contact-method" href="tel:+918260689967">
+                  <span className="contact-method-icon"><FaPhoneAlt /></span>
+                  <span>
+                    <small>Phone</small>
+                    <strong>+91 82606 89967</strong>
+                  </span>
+                </a>
+
+                <div className="contact-method">
+                  <span className="contact-method-icon"><FaMapMarkerAlt /></span>
+                  <span>
+                    <small>Location</small>
+                    <strong>Bhubaneswar, Odisha, India</strong>
+                  </span>
+                </div>
+              </div>
+
+              <div className="contact-panel-socials" aria-label="Social profiles">
+                <a href="https://github.com/AnuragPradhan05" target="_blank" rel="noreferrer" aria-label="GitHub">
+                  <FaGithub />
+                </a>
+                <a href="http://www.linkedin.com/in/anurag-pradhan-5b398130a" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+                  <FaLinkedin />
+                </a>
+              </div>
             </div>
 
-          </div>
+            <div className="contact-panel-form">
+              <div className="contact-form-heading">
+                <span className="contact-eyebrow">SEND A MESSAGE</span>
+                <h3>Tell me about your idea</h3>
+              </div>
 
+              <form ref={form} onSubmit={sendEmail}>
+                <div className="input-group">
+                  <label htmlFor="contact-name">Your name</label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    name="from_name"
+                    placeholder="e.g. Alex Morgan"
+                    autoComplete="name"
+                    required
+                  />
+                </div>
+
+                <div className="input-group">
+                  <label htmlFor="contact-email">Email address</label>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    name="from_email"
+                    placeholder="you@example.com"
+                    autoComplete="email"
+                    required
+                  />
+                </div>
+
+                <div className="input-group">
+                  <label htmlFor="contact-message">Message</label>
+                  <textarea
+                    id="contact-message"
+                    rows="4"
+                    name="message"
+                    placeholder="Tell me a little about what you’re working on..."
+                    required
+                  />
+                </div>
+
+                <button type="submit" className="send-msg-btn">
+                  Send Message <span aria-hidden="true">↗</span>
+                </button>
+              </form>
+            </div>
+          </section>
         </Reveal>
-
-        {/* FOOTER */}
-        <footer className="contact-footer">
-
-          <div className="footer-left">
-
-            <h2>Let's talk</h2>
-
-            <div className="footer-socials">
-
-              <a href="mailto:pradhananurag2005@gmail.com">
-                <FaEnvelope />
-              </a>
-
-              <a
-                href="http://www.linkedin.com/in/anurag-pradhan-5b398130a"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <FaLinkedin />
-              </a>
-
-              <a
-                href="https://github.com/AnuragPradhan05"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <FaGithub />
-              </a>
-
-            </div>
-
-          </div>
-
-          <div className="footer-right">
-
-            <p>
-              Bhubaneswar, Odisha
-              <br />
-              India, 751024
-            </p>
-
-            <p className="highlight-text">
-              pradhananurag2005@gmail.com
-              <br />
-              +91 82606 89967
-            </p>
-
-          </div>
-
-        </footer>
 
       </div>
 

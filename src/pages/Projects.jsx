@@ -1,13 +1,14 @@
 import React, { useState } from "react";
 import "../styles/Projects.css";
 import { motion } from "framer-motion";
-import ProjectCard from "../components/ProjectCard";
+import ProjectAccordion from "../components/ProjectAccordion";
 import FloatingIcons from "/src/components/FloatingIcons";
 import patientHistoryImg from "/src/assets/patientHistory.png";
 import jrtransportImg from "/src/assets/JrTransport.png";
 import snakeImg from "/src/assets/SnakeGame.jpg";
 import pythonImg from "/src/assets/PP.jpg";
-import bloomifyImg from "/src/assets/bloomify.png"
+import bloomifyImg from "/src/assets/bloomify.png";
+import loopThreeVideo from "/src/assets/loop3.mp4";
 import { FaTimes } from "react-icons/fa";
 import ScrollIndicator from "../components/ScrollIndicator";
 
@@ -150,10 +151,6 @@ const Projects = () => {
   return (
     <motion.section
       className="projects-page"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.8, ease: "easeInOut" }}
     >
       <SEO
         title="Projects & Software Portfolio | Anurag Pradhan"
@@ -162,47 +159,24 @@ const Projects = () => {
         schema={projectsSchema}
       />
 
+      <div className="projects-background-video" aria-hidden="true">
+        <video
+          src={loopThreeVideo}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          tabIndex={-1}
+        />
+      </div>
+
       <FloatingIcons />
 
       {/* ================= Projects ================= */}
       <h1 className="projects-title">My Projects</h1>
 
-      <div className="projects-grid">
-        {projects.map((p, i) => {
-          // Entrance logic: 0 = Left, 1 = Right, 2 = Bottom
-          const direction = i % 3;
-          let initialX = 0;
-          let initialY = 0;
-
-          if (direction === 0) initialX = -100;
-          else if (direction === 1) initialX = 100;
-          else if (direction === 2) initialY = 100;
-
-          return (
-            <motion.div
-              key={i}
-              className="project-grid-item"
-              initial={{ opacity: 0, x: initialX, y: initialY }}
-              whileInView={{ opacity: 1, x: 0, y: 0 }}
-              transition={{
-                duration: 0.8,
-                ease: [0.22, 1, 0.36, 1], // Premium snappy ease
-                delay: 0.1,
-              }}
-              viewport={{ margin: "-50px", once: true }}
-            >
-              <ProjectCard
-                title={p.title}
-                description={p.desc}
-                tech={p.tech}
-                github={p.github}
-                live={p.live}
-                image={p.image}
-              />
-            </motion.div>
-          );
-        })}
-      </div>
+      <ProjectAccordion projects={projects} />
 
       {/* ================= Certificates ================= */}
       <h2 className="certificates-title">

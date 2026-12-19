@@ -1,0 +1,134 @@
+.project-accordion {
+  width: min(100%, 980px);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.project-accordion-item {
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  background: rgba(10, 10, 10, 0.84);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(12px);
+  transform-origin: center;
+}
+
+.project-accordion-item.is-open {
+  border-color: rgba(255, 140, 0, 0.5);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.32), 0 0 24px rgba(255, 140, 0, 0.08);
+}
+
+.project-accordion-trigger {
+  width: 100%;
+  min-height: 82px;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto 34px;
+  align-items: center;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  padding: 1rem clamp(1rem, 3vw, 2rem);
+  border: 0;
+  background: transparent;
+  color: var(--text-white);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.project-accordion-trigger:focus-visible {
+  outline: 2px solid var(--orange-start);
+  outline-offset: -4px;
+  border-radius: 14px;
+}
+
+.project-accordion-number {
+  color: var(--orange-start);
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.project-accordion-title {
+  min-width: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1rem, 2vw, 1.35rem);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.project-accordion-tech {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+
+.project-accordion-tech span {
+  padding: 0.3rem 0.65rem;
+  border: 1px solid rgba(255, 140, 0, 0.2);
+  border-radius: 999px;
+  background: rgba(255, 140, 0, 0.07);
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+
+.project-accordion-chevron {
+  display: grid;
+  place-items: center;
+  color: var(--orange-start);
+  font-size: 0.95rem;
+}
+
+.project-accordion-panel {
+  overflow: hidden;
+}
+
+.project-accordion-panel-inner {
+  padding: 0 clamp(0.8rem, 2vw, 1.25rem) clamp(0.8rem, 2vw, 1.25rem);
+}
+
+.project-accordion-panel-inner .project-card {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+@media (max-width: 640px) {
+  .project-accordion {
+    gap: 0.55rem;
+  }
+
+  .project-accordion-trigger {
+    min-height: 72px;
+    grid-template-columns: 34px minmax(0, 1fr) 28px;
+    gap: 0.65rem;
+    padding: 0.85rem 0.9rem;
+  }
+
+  .project-accordion-number {
+    font-size: 0.75rem;
+  }
+
+  .project-accordion-title {
+    font-size: 0.98rem;
+  }
+
+  .project-accordion-tech {
+    display: none;
+  }
+
+  .project-accordion-panel-inner {
+    padding: 0 0.6rem 0.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-accordion-item,
+  .project-accordion-trigger,
+  .project-accordion-panel {
+    scroll-behavior: auto;
+  }
+}

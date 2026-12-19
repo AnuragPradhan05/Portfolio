@@ -2,10 +2,49 @@
 
 /* ================= Page ================= */
 .projects-page {
+  position: relative;
+  isolation: isolate;
   padding: clamp(50px, 6vw, 80px) clamp(16px, 6vw, 7%);
   min-height: 100vh;
   background: linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-black) 100%);
   box-sizing: border-box;
+}
+
+.projects-page > .projects-title,
+.projects-page > .project-accordion,
+.projects-page > .projects-grid,
+.projects-page > .certificates-title,
+.projects-page > .cert-grid,
+.projects-page > .cert-modal {
+  position: relative;
+  z-index: 2;
+}
+
+.projects-background-video {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.projects-background-video video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(0.68) contrast(1.08) brightness(0.42);
+}
+
+.projects-page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(180deg, rgba(5, 5, 7, 0.68) 0%, rgba(5, 5, 7, 0.48) 50%, rgba(5, 5, 7, 0.78) 100%),
+    radial-gradient(circle at center, transparent 15%, rgba(0, 0, 0, 0.42) 100%);
+  pointer-events: none;
 }
 
 /* ================= Title ================= */
@@ -672,5 +711,17 @@
 
   .cert-img {
     height: 120px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projects-background-video {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .projects-background-video video {
+    filter: saturate(0.62) contrast(1.05) brightness(0.36);
   }
 }
