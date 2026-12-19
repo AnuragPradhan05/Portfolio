@@ -1,7 +1,8 @@
 import React, { useState, useRef, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { FaHome, FaUser, FaCode, FaEnvelope, FaBars } from "react-icons/fa";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion as Motion, AnimatePresence } from "framer-motion";
+import { preloadRoute } from "../utils/routeLoaders";
 import "/src/styles/navbar.css";
 
 const Navbar = () => {
@@ -95,17 +96,17 @@ const Navbar = () => {
 
       {isMobile ? (
         <>
-          <motion.div
+          <Motion.div
             className="ap-tab"
             onClick={() => setOpen(!open)}
             whileTap={{ scale: 0.9 }}
           >
             <FaBars />
-          </motion.div>
+          </Motion.div>
 
           <AnimatePresence>
             {open && (
-              <motion.div
+              <Motion.div
                 className="floating-nav-panel"
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -116,6 +117,8 @@ const Navbar = () => {
                   <Link
                     key={item.path}
                     to={item.path}
+                    onMouseEnter={() => preloadRoute(item.path)}
+                    onFocus={() => preloadRoute(item.path)}
                     onClick={() => setOpen(false)}
                     className={`floating-nav-item ${
                       location.pathname === item.path ? "active" : ""
@@ -125,14 +128,14 @@ const Navbar = () => {
                     <span>{item.label}</span>
                   </Link>
                 ))}
-              </motion.div>
+              </Motion.div>
             )}
           </AnimatePresence>
         </>
       ) : (
         /* ================= DESKTOP ================= */
 
-        <motion.nav
+        <Motion.nav
           className="desktop-nav"
           initial={{ y: -80, opacity: 0 }}
           animate={{
@@ -148,6 +151,8 @@ const Navbar = () => {
             <Link
               key={item.path}
               to={item.path}
+              onMouseEnter={() => preloadRoute(item.path)}
+              onFocus={() => preloadRoute(item.path)}
               className={`desktop-nav-item ${
                 location.pathname === item.path ? "active" : ""
               }`}
@@ -159,7 +164,7 @@ const Navbar = () => {
               </span>
             </Link>
           ))}
-        </motion.nav>
+        </Motion.nav>
       )}
     </div>
   );

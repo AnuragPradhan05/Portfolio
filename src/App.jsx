@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import { Routes, Route, useLocation } from "react-router-dom";
@@ -7,19 +7,22 @@ import { AnimatePresence } from "framer-motion";
 import Footer from "./components/Footer";
 import Loader from "./components/Loader";
 import PageTransition from "./components/PageTransition";
+import RouteLoading from "./components/RouteLoading";
+import { loadRoute } from "./utils/routeLoaders";
 
 // Lazy-loaded routes for code splitting & bundle performance
-const Home = lazy(() => import("./pages/Home"));
-const About = lazy(() => import("./pages/About"));
-const Projects = lazy(() => import("./pages/Projects"));
-const Contact = lazy(() => import("./pages/Contact"));
-const NotFound = lazy(() => import("./pages/NotFound"));
+const Home = lazy(() => loadRoute("/"));
+const About = lazy(() => loadRoute("/about"));
+const Projects = lazy(() => loadRoute("/projects"));
+const Contact = lazy(() => loadRoute("/contact"));
+const NotFound = lazy(() => loadRoute("/not-found"));
 
 function App() {
   const location = useLocation();
   const lenisRef = useRef(null);
 
   const [loading, setLoading] = useState(true);
+  const handleLoaderComplete = useCallback(() => setLoading(false), []);
 
   // Initialize Lenis once for smooth wheel, touch, keyboard, and anchor scrolling
   useEffect(() => {
@@ -54,17 +57,13 @@ function App() {
     }
   }, [location.pathname]);
 
-  // Show loader first
-  if (loading) {
-    return <Loader onComplete={() => setLoading(false)} />;
-  }
-
-  // Show main site after loader
   return (
     <>
+      {loading && <Loader onComplete={handleLoaderComplete} />}
+
       <Navbar />
 
-      <Suspense fallback={null}>
+      <Suspense fallback={<RouteLoading />}>
         <AnimatePresence mode="wait">
           <Routes location={location} key={location.pathname}>
             <Route
