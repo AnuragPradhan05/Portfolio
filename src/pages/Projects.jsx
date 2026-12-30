@@ -15,6 +15,7 @@ import ScrollIndicator from "../components/ScrollIndicator";
 
 import cert2 from "/src/assets/certificate/certificate1.jpg";
 import cert1 from "/src/assets/certificate/certificate2.jpg";
+import cert3 from "/src/assets/certificate/certificate3.jpg";
 
 import SEO from "../components/SEO";
 
@@ -163,6 +164,10 @@ const Projects = () => {
     {
       title: "Full Stack Developer Internship – AayraTechX",
       image: cert2,
+    },
+    {
+      title: "Additional Certificate",
+      image: cert3,
     },
   ];
 

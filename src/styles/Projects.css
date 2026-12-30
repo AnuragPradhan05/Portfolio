@@ -136,8 +136,11 @@
 /* ================= Cert Grid ================= */
 .cert-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(14px, 2.5vw, 22px);
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 /* ================= Cert Card ================= */
@@ -145,7 +148,7 @@
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 16px;
-  padding: clamp(14px, 2.5vw, 18px);
+  padding: clamp(12px, 1.5vw, 16px);
   backdrop-filter: blur(12px);
   transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
   text-align: center;
@@ -163,10 +166,11 @@
 
 .cert-img {
   width: 100%;
-  height: clamp(150px, 24vw, 190px);
-  object-fit: cover;
+  height: clamp(125px, 14vw, 165px);
+  object-fit: contain;
+  background: rgba(255, 255, 255, 0.04);
   border-radius: 10px;
-  margin-bottom: 15px;
+  margin-bottom: 12px;
   transition: transform 0.4s ease;
 }
 
@@ -176,7 +180,7 @@
 
 .cert-card h3 {
   color: var(--text-white);
-  font-size: clamp(0.95rem, 1.8vw, 1.05rem);
+  font-size: clamp(0.86rem, 1.25vw, 1rem);
   margin-bottom: 15px;
   font-weight: 500;
   letter-spacing: 0.5px;
@@ -188,7 +192,7 @@
   overflow: hidden;
   background: linear-gradient(135deg, var(--orange-start), var(--orange-end));
   border: none;
-  padding: 8px 18px;
+  padding: 8px 12px;
   border-radius: 10px;
   color: var(--bg-black);
   cursor: pointer;
