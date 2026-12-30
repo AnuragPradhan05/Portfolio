@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import "../styles/Projects.css";
 import { motion } from "framer-motion";
 import ProjectAccordion from "../components/ProjectAccordion";
@@ -84,6 +85,23 @@ const projectsSchema = {
 
 const Projects = () => {
   const [activeCert, setActiveCert] = useState(null);
+
+  useEffect(() => {
+    if (!activeCert) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setActiveCert(null);
+    };
+
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [activeCert]);
 
   const projects = [
     {
@@ -216,26 +234,29 @@ const Projects = () => {
       </div>
 
       {/* ================= Popup Modal ================= */}
-      {activeCert && (
+      {activeCert && createPortal(
         <div
           className="cert-modal"
           onClick={() => setActiveCert(null)}
         >
           <motion.div
             className="cert-popup-container"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Certificate preview"
             initial={{ scale: 0.85, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 0.25 }}
             onClick={(e) => e.stopPropagation()}
           >
-            {/* ❌ Close Button */}
-          <button
-            className="cert-close"
-            onClick={() => setActiveCert(null)}
-          >
-            <FaTimes />
-          </button>
-
+            <button
+              className="cert-close"
+              type="button"
+              aria-label="Close certificate preview"
+              onClick={() => setActiveCert(null)}
+            >
+              <FaTimes />
+            </button>
 
             <img
               src={activeCert}
@@ -243,7 +264,8 @@ const Projects = () => {
               className="cert-popup-img"
             />
           </motion.div>
-        </div>
+        </div>,
+        document.body
       )}
 
       <ScrollIndicator />

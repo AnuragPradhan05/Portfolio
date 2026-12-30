@@ -228,31 +228,34 @@
 .cert-modal {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.78);
-  backdrop-filter: blur(5px);
+  background: rgba(0, 0, 0, 0.58);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 9999;
-  padding: 16px;
+  z-index: 10000;
+  padding: clamp(12px, 3vw, 24px);
   box-sizing: border-box;
 }
 
 .cert-popup-container {
   position: relative;
-  background: var(--bg-main);
+  background: rgba(16, 16, 18, 0.96);
   border-radius: 12px;
   padding: clamp(8px, 2vw, 14px);
-  width: min(92%, 560px);
-  max-height: 90vh;
-  overflow: auto;
+  width: min(100%, 900px);
+  max-height: 92vh;
+  overflow: hidden;
   box-shadow: 0 0 30px rgba(0, 0, 0, 0.65);
   box-sizing: border-box;
 }
 
 .cert-popup-img {
+  display: block;
   width: 100%;
-  height: auto;
+  max-height: calc(92vh - 28px);
+  object-fit: contain;
   border-radius: 8px;
 }
 
@@ -501,13 +504,12 @@
 
   .cert-popup-container {
     width: 100%;
-    border-radius: 16px 16px 0 0;
+    border-radius: 16px;
     max-height: 88vh;
   }
 
-  .cert-modal {
-    align-items: flex-end;
-    padding: 0;
+  .cert-popup-img {
+    max-height: calc(88vh - 28px);
   }
 }
 
