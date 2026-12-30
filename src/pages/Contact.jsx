@@ -13,6 +13,8 @@ import ScrollIndicator from "../components/ScrollIndicator";
 
 import FloatingIcons from "/src/components/FloatingIcons";
 import loopFourVideo from "/src/assets/loop4.mp4";
+import mobileBackground from "/src/assets/mobile-backgrounds/contact.webp";
+import ResponsiveBackground from "../components/ResponsiveBackground";
 import "/src/styles/Contact.css";
 
 /* ─── Reusable scroll-reveal wrapper ─── */
@@ -172,17 +174,11 @@ const Contact = () => {
         schema={contactSchema}
       />
 
-      <div className="contact-background-video" aria-hidden="true">
-        <video
-          src={loopFourVideo}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="metadata"
-          tabIndex={-1}
-        />
-      </div>
+      <ResponsiveBackground
+        className="contact-background-video"
+        video={loopFourVideo}
+        poster={mobileBackground}
+      />
 
       <FloatingIcons />
 

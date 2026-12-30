@@ -25,7 +25,8 @@
   pointer-events: none;
 }
 
-.about-background-video video {
+.about-background-video video,
+.about-background-video .background-media-poster {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -865,10 +866,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .about-background-video {
-    display: none;
-  }
-
   .about-scroll-motion {
     display: none;
   }
@@ -880,7 +877,8 @@
     opacity: 0.65;
   }
 
-  .about-background-video video {
+  .about-background-video video,
+  .about-background-video .background-media-poster {
     filter: saturate(0.65) contrast(1.05) brightness(0.38);
   }
 }

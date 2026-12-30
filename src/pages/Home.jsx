@@ -7,6 +7,8 @@ import "/src/styles/Home.css";
 import myPic from "/src/assets/optimized/pic2.webp";
 import resume from "/src/assets/Anurag_Pradhan_Resume_pdf.pdf";
 import loopVideo from "/src/assets/loop.mp4";
+import mobileBackground from "/src/assets/mobile-backgrounds/home.webp";
+import ResponsiveBackground from "../components/ResponsiveBackground";
 
 import SEO from "../components/SEO";
 
@@ -66,17 +68,11 @@ const Home = () => {
       <FloatingIcons />
 
       {/* Background Video */}
-      <div className="background-video" aria-hidden="true">
-        <video
-          src={loopVideo}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="metadata"
-          tabIndex={-1}
-        />
-      </div>
+      <ResponsiveBackground
+        className="background-video"
+        video={loopVideo}
+        poster={mobileBackground}
+      />
 
       <div className="home-container">
         {/* ---------- Left: Animated Image ---------- */}

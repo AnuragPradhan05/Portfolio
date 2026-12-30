@@ -10,6 +10,8 @@ import snakeImg from "/src/assets/optimized/snake-game.webp";
 import pythonImg from "/src/assets/optimized/python-projects.webp";
 import bloomifyImg from "/src/assets/optimized/bloomify.webp";
 import loopThreeVideo from "/src/assets/loop3.mp4";
+import mobileBackground from "/src/assets/mobile-backgrounds/projects.webp";
+import ResponsiveBackground from "../components/ResponsiveBackground";
 import { FaTimes } from "react-icons/fa";
 import ScrollIndicator from "../components/ScrollIndicator";
 
@@ -194,17 +196,11 @@ const Projects = () => {
         schema={projectsSchema}
       />
 
-      <div className="projects-background-video" aria-hidden="true">
-        <video
-          src={loopThreeVideo}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="metadata"
-          tabIndex={-1}
-        />
-      </div>
+      <ResponsiveBackground
+        className="projects-background-video"
+        video={loopThreeVideo}
+        poster={mobileBackground}
+      />
 
       <FloatingIcons />
 

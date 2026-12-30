@@ -22,7 +22,8 @@
   pointer-events: none;
 }
 
-.background-video video {
+.background-video video,
+.background-video .background-media-poster {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -766,10 +767,6 @@
 
 /* ---------- Respect reduced-motion preferences ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .background-video {
-    display: none;
-  }
-
   .home-image,
   .home-image img {
     animation: none;

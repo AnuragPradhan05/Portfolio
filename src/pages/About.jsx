@@ -17,6 +17,8 @@ import FloatingIcons from "/src/components/FloatingIcons";
 import "/src/styles/About.css";
 import myPic from "/src/assets/optimized/pic2.webp";
 import loopTwoVideo from "/src/assets/loop2.mp4";
+import mobileBackground from "/src/assets/mobile-backgrounds/about.webp";
+import ResponsiveBackground from "../components/ResponsiveBackground";
 import ScrollIndicator from "/src/components/ScrollIndicator";
 
 
@@ -231,17 +233,11 @@ const About = () => {
         schema={aboutSchema}
       />
 
-      <div className="about-background-video" aria-hidden="true">
-        <video
-          src={loopTwoVideo}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="metadata"
-          tabIndex={-1}
-        />
-      </div>
+      <ResponsiveBackground
+        className="about-background-video"
+        video={loopTwoVideo}
+        poster={mobileBackground}
+      />
 
       <FloatingIcons />
       <AboutScrollMotion />
