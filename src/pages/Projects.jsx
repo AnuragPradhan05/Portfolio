@@ -4,18 +4,21 @@ import "../styles/Projects.css";
 import { motion } from "framer-motion";
 import ProjectAccordion from "../components/ProjectAccordion";
 import FloatingIcons from "/src/components/FloatingIcons";
-import patientHistoryImg from "/src/assets/patientHistory.png";
-import jrtransportImg from "/src/assets/JrTransport.png";
-import snakeImg from "/src/assets/SnakeGame.jpg";
-import pythonImg from "/src/assets/PP.jpg";
-import bloomifyImg from "/src/assets/bloomify.png";
+import patientHistoryImg from "/src/assets/optimized/patient-history.webp";
+import jrtransportImg from "/src/assets/optimized/jr-transport.webp";
+import snakeImg from "/src/assets/optimized/snake-game.webp";
+import pythonImg from "/src/assets/optimized/python-projects.webp";
+import bloomifyImg from "/src/assets/optimized/bloomify.webp";
 import loopThreeVideo from "/src/assets/loop3.mp4";
 import { FaTimes } from "react-icons/fa";
 import ScrollIndicator from "../components/ScrollIndicator";
 
-import cert2 from "/src/assets/certificate/certificate1.jpg";
-import cert1 from "/src/assets/certificate/certificate2.jpg";
-import cert3 from "/src/assets/certificate/certificate3.jpg";
+import cert1Thumb from "/src/assets/optimized/certificate2-thumb.webp";
+import cert2Thumb from "/src/assets/optimized/certificate1-thumb.webp";
+import cert3Thumb from "/src/assets/optimized/certificate3-thumb.webp";
+import cert1Full from "/src/assets/optimized/certificate2-full.webp";
+import cert2Full from "/src/assets/optimized/certificate1-full.webp";
+import cert3Full from "/src/assets/optimized/certificate3-full.webp";
 
 import SEO from "../components/SEO";
 
@@ -159,15 +162,24 @@ const Projects = () => {
   const certificates = [
     {
       title: "Spring Boot + Angular Full Stack Training",
-      image: cert1,
+      thumbnail: cert1Thumb,
+      fullImage: cert1Full,
+      fullWidth: 1600,
+      fullHeight: 1131,
     },
     {
       title: "Full Stack Developer Internship – AayraTechX",
-      image: cert2,
+      thumbnail: cert2Thumb,
+      fullImage: cert2Full,
+      fullWidth: 1600,
+      fullHeight: 1131,
     },
     {
       title: "Additional Certificate",
-      image: cert3,
+      thumbnail: cert3Thumb,
+      fullImage: cert3Full,
+      fullWidth: 1800,
+      fullHeight: 1274,
     },
   ];
 
@@ -220,17 +232,19 @@ const Projects = () => {
             viewport={{ once: true }}
           >
             <img
-              src={c.image}
+              src={c.thumbnail}
               alt={`${c.title} Certificate`}
               className="cert-img"
               loading="lazy"
               decoding="async"
+              width="700"
+              height="495"
             />
             <h3>{c.title}</h3>
 
             <button
               className="cert-btn"
-              onClick={() => setActiveCert(c.image)}
+              onClick={() => setActiveCert(c)}
             >
               View Certificate
             </button>
@@ -264,9 +278,12 @@ const Projects = () => {
             </button>
 
             <img
-              src={activeCert}
-              alt="Certificate"
+              src={activeCert.fullImage}
+              alt={`${activeCert.title} Certificate`}
               className="cert-popup-img"
+              width={activeCert.fullWidth}
+              height={activeCert.fullHeight}
+              decoding="async"
             />
           </motion.div>
         </div>,

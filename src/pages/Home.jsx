@@ -1,13 +1,12 @@
-import React, { useRef, useState } from "react";
+import React from "react";
 import { motion } from "framer-motion";
 import { FaGithub, FaLinkedin, FaFileAlt } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import FloatingIcons from "/src/components/FloatingIcons";
 import "/src/styles/Home.css";
-import myPic from "/src/assets/pic2.jpg";
+import myPic from "/src/assets/optimized/pic2.webp";
 import resume from "/src/assets/Anurag_Pradhan_Resume_pdf.pdf";
 import loopVideo from "/src/assets/loop.mp4";
-import { shatter } from "../utils/shatterEffect";
 
 import SEO from "../components/SEO";
 
@@ -51,39 +50,6 @@ const homeSchema = {
 };
 
 const Home = () => {
-  const portraitRef = useRef(null);
-  const [isShattering, setIsShattering] = useState(false);
-
-  const handlePortraitShatter = (event) => {
-    if (isShattering || !portraitRef.current) return;
-
-    setIsShattering(true);
-
-    shatter(portraitRef.current, {
-      x: event.clientX,
-      y: event.clientY,
-      pieces: 48,
-      duration: 1500,
-      reassemble: true,
-      reassembleDelay: 350,
-      onComplete: () => setIsShattering(false),
-    });
-  };
-
-  const handlePortraitKeyDown = (event) => {
-    if (event.key !== "Enter" && event.key !== " ") return;
-
-    event.preventDefault();
-
-    const rect = portraitRef.current?.getBoundingClientRect();
-    if (!rect) return;
-
-    handlePortraitShatter({
-      clientX: rect.left + rect.width / 2,
-      clientY: rect.top + rect.height / 2,
-    });
-  };
-
   return (
     <motion.section
       className="home"
@@ -122,18 +88,13 @@ const Home = () => {
           whileHover={{ scale: 1.025 }}
         >
           <motion.img
-            ref={portraitRef}
             src={myPic}
             alt="Anurag Pradhan - Full-Stack Developer Profile"
             loading="eager"
+            decoding="async"
             fetchpriority="high"
             width="300"
             height="350"
-            onClick={handlePortraitShatter}
-            onKeyDown={handlePortraitKeyDown}
-            role="button"
-            tabIndex={0}
-            aria-label="Break glass portrait effect"
           />
         </motion.div>
 

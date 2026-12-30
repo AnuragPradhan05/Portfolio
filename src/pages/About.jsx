@@ -15,7 +15,7 @@ import {
 } from "react-icons/fa";
 import FloatingIcons from "/src/components/FloatingIcons";
 import "/src/styles/About.css";
-import myPic from "/src/assets/pic2.jpg";
+import myPic from "/src/assets/optimized/pic2.webp";
 import loopTwoVideo from "/src/assets/loop2.mp4";
 import ScrollIndicator from "/src/components/ScrollIndicator";
 

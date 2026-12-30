@@ -238,6 +238,49 @@
     width: 62vw;
     height: 40vw;
   }
+
+  .cinematic-loader.mobile-loader {
+    background: var(--loader-ink);
+    animation: mobile-loader-reveal 180ms ease-in 980ms forwards;
+  }
+
+  .cinematic-loader.mobile-loader::before,
+  .cinematic-loader.mobile-loader::after,
+  .mobile-loader .loader-caption,
+  .mobile-loader .loader-name,
+  .mobile-loader .loader-orbits,
+  .mobile-loader .loader-particles {
+    display: none;
+  }
+
+  .mobile-loader .loader-mark {
+    font-size: clamp(4rem, 22vw, 7rem);
+    animation: mobile-mark-blast 1100ms cubic-bezier(0.2, 0.75, 0.25, 1) forwards;
+  }
+
+  .mobile-loader .loader-flash {
+    width: min(60vw, 260px);
+    filter: none;
+    animation: mobile-flash-blast 500ms ease-out 590ms forwards;
+  }
+}
+
+@keyframes mobile-mark-blast {
+  0% { opacity: 0; transform: scale(0.42); }
+  15% { opacity: 1; transform: scale(1.12); }
+  52% { opacity: 1; transform: scale(1); }
+  55% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(4.8); }
+}
+
+@keyframes mobile-flash-blast {
+  0% { opacity: 0; transform: scale(0.2); }
+  30% { opacity: 0.85; transform: scale(1); }
+  100% { opacity: 0; transform: scale(4.6); }
+}
+
+@keyframes mobile-loader-reveal {
+  to { opacity: 0; visibility: hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) {

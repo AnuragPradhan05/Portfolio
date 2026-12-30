@@ -1,5 +1,4 @@
 import React, { useEffect, useRef } from "react";
-import { createTimeline } from "animejs";
 import "../styles/Loader.css";
 
 const name = "ANURAG PRADHAN";
@@ -15,17 +14,30 @@ export default function Loader({ onComplete }) {
 
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isMobile = window.matchMedia("(max-width: 600px)").matches;
 
     if (reduceMotion) {
       const timeout = window.setTimeout(() => onComplete?.(), 500);
       return () => window.clearTimeout(timeout);
     }
 
-    const timeline = createTimeline({
+    if (isMobile) {
+      loaderRef.current?.classList.add("mobile-loader");
+      const timeout = window.setTimeout(() => onComplete?.(), 1160);
+      return () => window.clearTimeout(timeout);
+    }
+
+    let timeline;
+    let cancelled = false;
+
+    import("animejs").then(({ createTimeline }) => {
+      if (cancelled) return;
+
+      timeline = createTimeline({
       defaults: {
         ease: "out(4)",
       },
-    });
+      });
     timeline
       .set(loaderRef.current, { opacity: 1 })
       .add(markRef.current, {
@@ -149,7 +161,12 @@ export default function Loader({ onComplete }) {
       }, 7800)
       .call(() => onComplete?.(), 8700);
 
-    return () => timeline.revert();
+    }).catch(() => onComplete?.());
+
+    return () => {
+      cancelled = true;
+      timeline?.revert();
+    };
   }, [onComplete]);
 
   return (
